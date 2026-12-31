@@ -1,18 +1,27 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { AuthProvider } from '../context/auth-context';
+import { SPIDEY_THEME } from '../theme/spider-theme';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <AuthProvider>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: SPIDEY_THEME.surface },
+          headerTintColor: SPIDEY_THEME.accentSoft,
+          headerTitleStyle: { fontWeight: '800' },
+          contentStyle: { backgroundColor: SPIDEY_THEME.bg },
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: 'Spider-Verse HQ' }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        <Stack.Screen name="heroes/index" options={{ title: 'Heroes Roster' }} />
+        <Stack.Screen name="heroes/[id]" options={{ title: 'Hero File' }} />
+        <Stack.Screen
+          name="modal"
+          options={{ presentation: 'modal', title: 'Web-Shooter Alert' }}
+        />
+      </Stack>
+    </AuthProvider>
   );
 }
